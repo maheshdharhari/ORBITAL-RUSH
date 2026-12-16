@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#07111f" />
+    <title>Orbit Keeper</title>
+    <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game" aria-label="Orbit Keeper game area"></canvas>
+      <div id="hud" class="hidden">
+        <div class="hud-group">
+          <div class="hud-card"><span>SCORE</span><strong id="score">0</strong></div>
+          <div class="hud-card best-card"><span>BEST</span><strong id="hud-best">0</strong></div>
+        </div>
+        <div class="hud-card center">
+          <span id="stage">STAGE 1</span>
+          <strong id="combo">x1</strong>
+          <div class="stage-progress" role="progressbar" aria-label="Stage progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span id="stage-progress"></span>
+          </div>
+          <small id="powerup-status"></small>
+        </div>
+        <button id="pause-button" class="icon-button" aria-label="Pause">Ⅱ</button>
+      </div>
+      <div id="toast"></div>
+      <div id="stage-banner" aria-live="polite" aria-hidden="true">
+        <span id="stage-banner-kicker"></span>
+        <strong id="stage-banner-title"></strong>
+      </div>
+      <section id="menu" class="overlay">
+        <div class="panel menu-panel">
+          <div class="eyebrow">LUMINA ARCADE</div>
+          <h1><span>ORBIT</span> KEEPER</h1>
+          <p class="tagline">Ride the rings. Shift the orbit. Hold the flow.</p>
+          <button id="play-button" class="primary-button">PLAY</button>
+          <div class="menu-stats">
+            <div><span>BEST</span><strong id="best-score">0</strong></div>
+            <div><span>GAMES</span><strong id="games-played">0</strong></div>
+          </div>
+          <div class="menu-actions">
+            <button id="how-button" class="text-button">HOW TO PLAY</button>
+            <button id="settings-button" class="text-button">SETTINGS</button>
+            <button id="skin-button" class="text-button">SHIP: AZURE</button>
+          </div>
+        </div>
+      </section>
+      <section id="how" class="overlay hidden">
+        <div class="panel">
+          <div class="eyebrow">MISSION BRIEF</div>
+          <h2>How to Play</h2>
+          <div class="instructions">
+            <div><b>1</b><p>Move between three energy rings with ← / → or tap either side.</p></div>
+            <div><b>2</b><p>Collect cyan sparks, dodge red hazards, and keep a pickup streak alive.</p></div>
+            <div><b>3</b><p>Build combos, skim hazards for bonus points, and collect power-ups.</p></div>
+          </div>
+          <div class="key-row"><kbd>←</kbd><kbd>→</kbd><span>or</span><kbd>W</kbd><kbd>S</kbd><span>or tap</span></div>
+          <button class="primary-button close-button">BACK</button>
+        </div>
+      </section>
+      <section id="settings" class="overlay hidden">
+        <div class="panel">
+          <div class="eyebrow">SYSTEM</div>
+          <h2>Settings</h2>
+          <label class="range-row"><span>Music</span><input id="music-volume" type="range" min="0" max="100" value="50"></label>
+          <label class="range-row"><span>Effects</span><input id="sfx-volume" type="range" min="0" max="100" value="70"></label>
+          <button id="mute-button" class="toggle-button">SOUND ON</button>
+          <button class="primary-button close-button">BACK</button>
+        </div>
+      </section>
+      <section id="pause" class="overlay hidden">
+        <div class="panel compact">
+          <div class="eyebrow">ORBIT HOLD</div>
+          <h2>Paused</h2>
+          <button id="resume-button" class="primary-button">RESUME</button>
+          <button id="restart-button" class="text-button">RESTART</button>
+          <button id="menu-button" class="text-button">MAIN MENU</button>
+        </div>
+      </section>
+      <section id="gameover" class="overlay hidden">
+        <div class="panel compact">
+          <div class="eyebrow">CORE DISCONNECTED</div>
+          <h2 id="gameover-title">Run Complete</h2>
+          <div class="final-score"><span>SCORE</span><strong id="final-score">0</strong></div>
+          <div class="result-row"><span>BEST <b id="final-best">0</b></span><span>SPARKS <b id="final-sparks">0</b></span></div>
+          <p id="score-delta"></p>
+          <p id="milestone"></p>
+          <p id="final-achievements"></p>
+          <button id="retry-button" class="primary-button">TRY AGAIN</button>
+          <button id="gameover-menu" class="text-button">MAIN MENU</button>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
